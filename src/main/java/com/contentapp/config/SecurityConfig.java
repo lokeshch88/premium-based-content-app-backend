@@ -42,7 +42,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         .authorizeRequests()
        .antMatchers("/user/login", "/user/reset-password", "/bookings/user/{userId}","/user/send-otp", "/user/verify-otp",
     		   "/user/check-availability", "/user/register",
-    		   "/products/**"  , "/contents/**" //for testing
+    		   "/category/get-all",
+    		   "/products/**"  , "/contents/**","/uploads/**" //for testing
     		   ).permitAll() // allow login endpoint without auth
         .anyRequest().authenticated() // protect all other endpoints
 //        .and()

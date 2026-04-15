@@ -16,6 +16,10 @@ import com.contentapp.repo.ProductRepository;
 import javassist.bytecode.stackmap.BasicBlock.Catch;
 
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.Date;
@@ -50,11 +54,62 @@ public class ProductService {
 			if (imageFile != null && !imageFile.isEmpty())
      		            product.setImageData(imageFile.getBytes());
 				product.setCreatedAt(LocalDateTime.now());
-			if (productDto.getContent() != null && !productDto.getContent().isEmpty()) {
-				for (Content c : product.getContent()) {
-					c.setProduct(product);
-				}
-			}
+				
+//			if (productDto.getContent() != null && !productDto.getContent().isEmpty()) {
+//				for (Content c : product.getContent()) {
+//					
+//					
+//					c.setProduct(product);
+//				}
+//			}
+				
+				  //  Handle content files
+		        if (productDto.getContent() != null && !productDto.getContent().isEmpty()) {
+
+		            for (int i = 0; i < productDto.getContent().size(); i++) {
+
+		                ContentDTO contentDto = productDto.getContent().get(i);
+		                Content content = product.getContent().get(i);
+
+		                // Check if file exists
+		                if (contentDto.getFile() != null && !contentDto.getFile().isEmpty()) {
+
+		                    // Create unique folder
+		                    String folder = String.valueOf(System.currentTimeMillis());
+
+		                    Path path = Paths.get("uploads", folder);
+		                    Files.createDirectories(path);
+
+//		                    String fileName = contentDto.getFile().getOriginalFilename();
+		                    String original = contentDto.getFile().getOriginalFilename();
+
+		                 //  remove spaces + unsafe chars
+		                 String fileName = original
+		                         .replaceAll("\\s+", "_")        // spaces → _
+		                         .replaceAll("[^a-zA-Z0-9._-]", ""); // remove special chars
+
+		                    Path filePath = path.resolve(fileName);
+
+		                    // Save file
+		                    Files.copy(contentDto.getFile().getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+		                    
+		                    // SET manually
+		                    content.setFileName(fileName);
+		                    content.setFileSize(contentDto.getFile().getSize());
+//		                    entity.setFileUrl("uploads/" + folder + "/" + fileName);
+		                    // Set URL
+		                    String fileUrl ="uploads/" + folder + "/" + fileName;
+
+		                    content.setFileUrl(fileUrl);
+		                }
+
+		                // 🔥 Set relationship
+		                content.setProduct(product);
+		            }
+		        }
+//			
+			
 			// save entity
 			Product savedProduct = productRepository.save(product);
 

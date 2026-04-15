@@ -2,6 +2,10 @@ package com.contentapp.Dto;
 
 import java.time.LocalDateTime;
 
+import org.springframework.web.multipart.MultipartFile;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class ContentDTO {
 
     private Long id;
@@ -24,14 +28,28 @@ public class ContentDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime uploadedAt;
+    
+    @JsonIgnore
+    private MultipartFile file;
+	
 
-    // ✅ Getters & Setters
+    // Getters & Setters
+    
+    
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public MultipartFile getFile() {
+		return file;
+	}
+
+	public void setFile(MultipartFile file) {
+		this.file = file;
+	}
+
+	public void setId(Long id) {
         this.id = id;
     }
 
@@ -146,4 +164,15 @@ public class ContentDTO {
     public void setUploadedAt(LocalDateTime uploadedAt) {
         this.uploadedAt = uploadedAt;
     }
+
+	@Override
+	public String toString() {
+		return "ContentDTO [id=" + id + ", title=" + title + ", description=" + description + ", fileName=" + fileName
+				+ ", fileType=" + fileType + ", fileUrl=" + fileUrl + ", fileSize=" + fileSize + ", premium=" + premium
+				+ ", downloadable=" + downloadable + ", active=" + active + ", rating=" + rating + ", sequenceOrder="
+				+ sequenceOrder + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", uploadedAt=" + uploadedAt
+				+ ", file=" + file + "]";
+	}
+    
+    
 }

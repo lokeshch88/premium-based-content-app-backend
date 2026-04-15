@@ -3,6 +3,8 @@ package com.contentapp.Dto;
 
 import javax.validation.constraints.*;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import com.contentapp.Entity.Content;
 import com.contentapp.Entity.Product;
 
@@ -55,6 +57,8 @@ public class ProductDto {
 	
 	private Long categoryId;
 
+	
+	
     public String getImageBase64() {
 		return imageBase64;
 	}
@@ -207,6 +211,20 @@ public class ProductDto {
 	public void setCategoryId(Long categoryId) {
 		this.categoryId = categoryId;
 	}
+
+	
+
+	@Override
+	public String toString() {
+		return "ProductDto [id=" + id + ", name=" + name + ", description=" + description + ", price=" + price
+				+ ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", isActive=" + isActive + ", imageUrl="
+				+ imageUrl + ", rating=" + rating + ", mrp=" + mrp + ", discountPrice=" + discountPrice + ", content="
+				+ content + ", imageBase64=" + imageBase64 + ", categoryId=" + categoryId 
+				+ ", discountPercentage=" + discountPercentage + "]";
+	}
+	
+	
+	
 
    
 }

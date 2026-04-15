@@ -6,6 +6,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestTemplate;
 
+import com.contentapp.Dto.ContentDTO;
+import com.contentapp.Entity.Content;
+
 @SpringBootApplication
 public class ContentBackendApplication {
 
@@ -14,10 +17,21 @@ public class ContentBackendApplication {
 	}
 
 	
+//	@Bean
+//    public ModelMapper modelMapper() {
+//        return new ModelMapper();
+//    }
+	
 	@Bean
-    public ModelMapper modelMapper() {
-        return new ModelMapper();
-    }
+	public ModelMapper modelMapper() {
+	    ModelMapper modelMapper = new ModelMapper();
+
+	    // IMPORTANT: disable ambiguity first
+	    modelMapper.getConfiguration()
+	            .setAmbiguityIgnored(true);
+
+	    return modelMapper;
+	}
 	
 	@Bean
 	public RestTemplate restTemplate() {

@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import com.contentapp.Dto.ProductDto;
 import com.contentapp.Entity.Product;
@@ -19,6 +20,7 @@ import javassist.bytecode.stackmap.BasicBlock.Catch;
 
 import java.util.List;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 
 @RestController
@@ -39,10 +41,30 @@ public class ProductController {
 		@PreAuthorize("hasRole('ADMIN')")
 		public ResponseEntity<ProductDto> createProduct(
 		        @RequestPart("product") ProductDto product,
-		        @RequestPart(value = "image", required = false) MultipartFile imageFile
+		        @RequestPart(value = "image", required = false) MultipartFile imageFile,
+		        HttpServletRequest request 
 		) {
 		try {
 		    log.info("In create new product method for product: "+product);
+		    
+		    // Map content files
+	        MultipartHttpServletRequest multiReq = (MultipartHttpServletRequest) request;
+
+		    for (int i = 0; i < product.getContent().size(); i++) {
+
+	            MultipartFile file = multiReq.getFile("files_" + i);
+	            
+	            System.out.println("FILE " + i + ": " + file); // 🔥 DEBUG
+
+	            if (file != null) {
+	                System.out.println("File name: " + file.getOriginalFilename());
+	            }
+
+
+	            if (file != null && !file.isEmpty()) {
+	                product.getContent().get(i).setFile(file);
+	            }
+	        }
 
 		    ProductDto createdProduct = productService.createProduct(product, imageFile);
 		    log.info("Product created with id " + createdProduct.getId());

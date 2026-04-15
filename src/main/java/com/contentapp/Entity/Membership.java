@@ -14,7 +14,7 @@ public class Membership {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String name;  // FREE, PREMIUM, PRO
+    private String name;  // FREE PREMIUM PRO
 
     @Column(nullable = false)
     private BigDecimal price;
